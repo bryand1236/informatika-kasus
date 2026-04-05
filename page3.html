@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskIn - Stats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>TaskIn</h2>
+                <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Collapse sidebar">
+                    <span class="toggle-open chevron chevron-left"></span>
+                    <span class="toggle-close chevron chevron-right"></span>
+                </button>
+            </div>
+            <nav>
+                <a class="links" href="index.html">Tasks</a>
+                <a class="links" href="page2.html">Deadline/Calendar</a>
+                <a class="links active" href="page3.html">Stats</a>
+                <a class="links" href="#">Link 4</a>
+            </nav>
+        </aside>
+
+        <main class="container">
+            <div class="calendar-layout stats-layout">
+                <section class="todo-card calendar-hero stats-hero">
+                    <div class="calendar-hero-top">
+                        <h1>Stats</h1>
+                        <p class="tasks-section-note">A quick snapshot of how your tasks are going, what needs attention, and which categories are carrying the most weight.</p>
+                    </div>
+                </section>
+
+                <section class="todo-card calendar-panel stats-panel stats-overview-panel">
+                    <div class="calendar-section-header">
+                        <h2 class="list-title">Overview</h2>
+                        <p class="tasks-section-note">The big-picture numbers at a glance.</p>
+                    </div>
+                    <div class="stats-grid" id="stats-overview"></div>
+                </section>
+
+                <section class="todo-card calendar-panel stats-panel stats-priority-panel">
+                    <div class="calendar-section-header">
+                        <h2 class="list-title">Priority Split</h2>
+                        <p class="tasks-section-note">See how your tasks are divided by urgency.</p>
+                    </div>
+                    <div id="stats-priority-list" class="stats-list"></div>
+                </section>
+
+                <section class="todo-card calendar-panel stats-panel stats-reminder-panel">
+                    <div class="calendar-section-header">
+                        <h2 class="list-title">Reminder Snapshot</h2>
+                        <p class="tasks-section-note">A quick look at tasks with reminders and what is overdue.</p>
+                    </div>
+                    <div id="stats-reminder-list" class="stats-list"></div>
+                </section>
+
+                <section class="todo-card calendar-panel calendar-panel-wide stats-panel stats-category-panel">
+                    <div class="calendar-section-header">
+                        <h2 class="list-title">Category Breakdown</h2>
+                        <p class="tasks-section-note">How each category is doing, from total tasks to completed ones.</p>
+                    </div>
+                    <div id="stats-category-list" class="stats-category-list"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <section class="music-launcher">
+        <button type="button" class="music-launch-button" data-open-player>Open Music Player</button>
+    </section>
+
+    <script src="layout.js"></script>
+    <script src="page3.js"></script>
+</body>
+</html>

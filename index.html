@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>TaskIn</h2>
+                <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Collapse sidebar">
+                    <span class="toggle-open chevron chevron-left"></span>
+                    <span class="toggle-close chevron chevron-right"></span>
+                </button>
+            </div>
+            <nav>
+                <a class="links active" href="index.html">Tasks</a>
+                <a class="links" href="page2.html">Deadline/Calendar</a>
+                <a class="links" href="page3.html">Stats</a>
+                <a class="links" href="#">Link 4</a>
+            </nav>
+        </aside>
+
+        <main class="container">
+            <div class="tasks-page-layout">
+                <section class="todo-card calendar-hero tasks-hero">
+                    <div class="calendar-hero-top">
+                        <h1>Tasks</h1>
+                        <p class="tasks-section-note">Your cozy little task corner for sorting ideas, keeping up with life, and staying on top of things.</p>
+                    </div>
+                </section>
+
+                <section class="todo-card tasks-composer-panel">
+                    <div class="panel-top">
+                        <h2 class="list-title">Add Category</h2>
+                        <p class="tasks-section-note">Make a fresh spot for whatever is on your plate, whether it is school, home, or just life stuff.</p>
+                    </div>
+
+                    <form id="category-form" class="todo-form category-form">
+                        <input
+                            type="text"
+                            id="category-input"
+                            placeholder="Enter a category name (e.g sekolah, rumah)"
+                            autocomplete="off"
+                        >
+                        <div class="todo-form-actions">
+                            <button type="submit" id="add-category-button">Add Category</button>
+                            <button type="button" id="close-add-category" class="cancel-add-card">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="todo-card tasks-board-panel">
+                    <div class="embedded-task-list">
+                        <h2 class="list-title">Task Board</h2>
+                        <p class="tasks-section-note">All your categories and tasks hang out here, ready to be checked off, tucked away, or brightened up.</p>
+                    </div>
+                    <div id="todo-list" class="todo-board"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <section class="music-launcher">
+        <button type="button" class="music-launch-button" data-open-player>Open Music Player</button>
+    </section>
+
+    <script src="layout.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

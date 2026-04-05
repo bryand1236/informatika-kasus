@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskIn - Deadline/Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>TaskIn</h2>
+                <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Collapse sidebar">
+                    <span class="toggle-open chevron chevron-left"></span>
+                    <span class="toggle-close chevron chevron-right"></span>
+                </button>
+            </div>
+            <nav>
+                <a class="links" href="index.html">Tasks</a>
+                <a class="links active" href="page2.html">Deadline/Calendar</a>
+                <a class="links" href="page3.html">Stats</a>
+                <a class="links" href="#">Link 4</a>
+            </nav>
+        </aside>
+
+        <main class="container">
+            <div class="calendar-layout">
+                <section class="todo-card calendar-hero">
+                    <div class="calendar-hero-top">
+                        <h1>Deadline/Calendar</h1>
+                        <p class="tasks-section-note">A cozy little overview of what's coming up, what still needs love, what you've finished, and where everything lands on the calendar.</p>
+                    </div>
+                </section>
+
+                <section class="todo-card calendar-panel highest-priority-panel">
+                    <div class="calendar-section-header">
+                        <h2 class="list-title">Highest Priority</h2>
+                        <p class="tasks-section-note">The big important ones with reminders, right where you can see them.</p>
+                    </div>
+                    <div id="pending-list" class="overview-list"></div>
+                </section>
+
+                <section class="todo-card calendar-panel upcoming-panel">
+                    <div class="calendar-section-header">
+                        <h2 class="list-title">Upcoming</h2>
+                        <p class="tasks-section-note">The next things on your radar, lined up from soonest to latest.</p>
+                    </div>
+                    <div id="upcoming-list" class="overview-list"></div>
+                </section>
+
+                <section class="todo-card calendar-panel completed-panel">
+                    <div class="calendar-section-header">
+                        <h2 class="list-title">Completed Tasks</h2>
+                        <p class="tasks-section-note">A little victory shelf for the things you've already wrapped up.</p>
+                    </div>
+                    <div id="completed-list" class="overview-list"></div>
+                </section>
+
+                <section class="todo-card calendar-panel calendar-panel-wide">
+                    <div class="calendar-toolbar">
+                        <div>
+                            <h2 class="list-title">Calendar</h2>
+                            <p id="calendar-month-label" class="tasks-section-note">Current month</p>
+                        </div>
+                        <div class="calendar-nav">
+                            <button type="button" id="calendar-prev" class="calendar-nav-button">Prev</button>
+                            <button type="button" id="calendar-next" class="calendar-nav-button">Next</button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid-head">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+
+                    <div id="calendar-grid" class="calendar-grid"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="calendar-day-popup" class="calendar-day-popup" hidden>
+        <div class="calendar-day-popup-backdrop" data-close-day-popup></div>
+        <section class="calendar-day-popup-card" role="dialog" aria-modal="true" aria-labelledby="calendar-day-popup-title">
+            <div class="calendar-day-popup-header">
+                <div>
+                    <h2 id="calendar-day-popup-title" class="list-title">Day Summary</h2>
+                    <p id="calendar-day-popup-subtitle" class="tasks-section-note">A quick look at what is lined up.</p>
+                </div>
+                <button type="button" class="calendar-day-popup-close" data-close-day-popup aria-label="Close day summary">×</button>
+            </div>
+            <div id="calendar-day-popup-list" class="calendar-day-popup-list"></div>
+        </section>
+    </div>
+
+    <section class="music-launcher">
+        <button type="button" class="music-launch-button" data-open-player>Open Music Player</button>
+    </section>
+
+    <script src="layout.js"></script>
+    <script src="page2.js"></script>
+</body>
+</html>
