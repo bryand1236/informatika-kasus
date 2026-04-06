@@ -1,4 +1,5 @@
 const playerStorageKey = "taskin-player-state";
+const playerCommandKey = "taskin-player-command";
 
 const previousTrackButton = document.getElementById("previous-track");
 const playPauseButton = document.getElementById("play-pause");
@@ -159,6 +160,11 @@ volumeSlider.addEventListener("input", function () {
 });
 
 window.addEventListener("beforeunload", savePlayerState);
+window.addEventListener("storage", function (event) {
+    if (event.key === playerCommandKey) {
+        runExternalPlayerCommand();
+    }
+});
 
 function loadTrack(index) {
     const selectedTrack = playlist[index];
@@ -284,4 +290,38 @@ function renderTrackLibrary() {
 
         trackLibrary.appendChild(trackButton);
     });
+}
+
+function runExternalPlayerCommand() {
+    const rawCommand = localStorage.getItem(playerCommandKey);
+
+    if (!rawCommand) {
+        return;
+    }
+
+    let parsedCommand;
+
+    try {
+        parsedCommand = JSON.parse(rawCommand);
+    } catch (error) {
+        return;
+    }
+
+    if (!parsedCommand || !parsedCommand.command) {
+        return;
+    }
+
+    if (parsedCommand.command === "previous") {
+        previousTrackButton.click();
+        return;
+    }
+
+    if (parsedCommand.command === "next") {
+        nextTrackButton.click();
+        return;
+    }
+
+    if (parsedCommand.command === "playPause") {
+        playPauseButton.click();
+    }
 }

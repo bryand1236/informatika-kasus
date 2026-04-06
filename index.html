@@ -20,8 +20,17 @@
                 <a class="links active" href="index.html">Tasks</a>
                 <a class="links" href="page2.html">Deadline/Calendar</a>
                 <a class="links" href="page3.html">Stats</a>
-                <a class="links" href="#">Link 4</a>
             </nav>
+            <div class="sidebar-footer">
+                <button type="button" id="settings-toggle" class="settings-toggle">Settings</button>
+                <div id="settings-panel" class="settings-panel" hidden>
+                    <p class="settings-label">Theme</p>
+                    <div class="settings-theme-buttons">
+                        <button type="button" class="theme-button active-theme-button" data-theme-value="dark">Dark Mode</button>
+                        <button type="button" class="theme-button" data-theme-value="light">Light Mode</button>
+                    </div>
+                </div>
+            </div>
         </aside>
 
         <main class="container">
@@ -55,13 +64,35 @@
 
                 <section class="todo-card tasks-board-panel">
                     <div class="embedded-task-list">
-                        <h2 class="list-title">Task Board</h2>
+                        <div class="task-board-header">
+                            <h2 class="list-title">Task Board</h2>
+                            <button type="button" id="clear-all-button" class="clear-all-button">Clear All</button>
+                        </div>
                         <p class="tasks-section-note">All your categories and tasks hang out here, ready to be checked off, tucked away, or brightened up.</p>
                     </div>
                     <div id="todo-list" class="todo-board"></div>
                 </section>
             </div>
         </main>
+    </div>
+
+    <div id="confirm-modal" class="confirm-modal" hidden>
+        <div class="confirm-modal-backdrop" data-close-confirm></div>
+        <div class="confirm-modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+            <div class="confirm-modal-header">
+                <h2 id="confirm-modal-title" class="list-title">Are you sure?</h2>
+                <button type="button" id="confirm-modal-close" class="confirm-modal-close" aria-label="Close confirmation">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <p id="confirm-modal-message" class="tasks-section-note">
+                This action cannot be undone.
+            </p>
+            <div class="confirm-modal-actions">
+                <button type="button" id="confirm-cancel-button" class="confirm-modal-cancel">Cancel</button>
+                <button type="button" id="confirm-action-button" class="confirm-modal-confirm">Delete</button>
+            </div>
+        </div>
     </div>
 
     <section class="music-launcher">

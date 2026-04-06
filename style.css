@@ -26,6 +26,9 @@ body {
     border-right: 1px solid #2d2d2d;
     transition: width 0.25s ease, padding 0.25s ease;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .sidebar::after {
@@ -93,6 +96,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    flex: 1;
 }
 
 .links{
@@ -124,7 +128,8 @@ body {
 }
 
 .sidebar.collapsed h2,
-.sidebar.collapsed .links {
+.sidebar.collapsed .links,
+.sidebar.collapsed .sidebar-footer {
     display: none;
 }
 
@@ -160,6 +165,561 @@ body {
 .sidebar.collapsed .toggle-close {
     transform: rotate(45deg);
     opacity: 1;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-toggle {
+    width: 100%;
+    border: 1px solid #3b3b3b;
+    border-radius: 10px;
+    background-color: #202020;
+    color: #ececec;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.settings-toggle:hover,
+.settings-toggle.settings-toggle-open {
+    background-color: #2a2a2a;
+    border-color: #4a4a4a;
+}
+
+.settings-panel {
+    padding: 12px;
+    border: 1px solid #343434;
+    border-radius: 12px;
+    background-color: #1d1d1d;
+}
+
+.settings-label {
+    margin: 0 0 10px;
+    color: #9ea7b8;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.settings-theme-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.theme-button {
+    width: 100%;
+    border: 1px solid #3b3b3b;
+    border-radius: 10px;
+    background-color: #242424;
+    color: #e7e7e7;
+    padding: 9px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+}
+
+.theme-button:hover {
+    background-color: #303030;
+}
+
+.theme-button.active-theme-button {
+    border-color: #6f8fc8;
+    background-color: #2d3951;
+    color: #dce7ff;
+}
+
+body.light-theme {
+    background-color: #e7ebf0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(72, 86, 108, 0.1) 1px, transparent 0);
+    color: #1a2433;
+}
+
+body.light-theme .sidebar {
+    background-color: #e3e8ee;
+    border-right-color: #c8d0da;
+}
+
+body.light-theme .sidebar-toggle,
+body.light-theme .settings-toggle,
+body.light-theme .theme-button,
+body.light-theme .links,
+body.light-theme .music-launch-button,
+body.light-theme .music-controller-button,
+body.light-theme .calendar-nav-button,
+body.light-theme .confirm-modal-close,
+body.light-theme .task-reminder-clear {
+    background-color: #cfd8e2;
+    border-color: #aebac8;
+    color: #162032;
+}
+
+body.light-theme .links.active,
+body.light-theme .theme-button.active-theme-button {
+    background-color: #bcc8d8;
+    color: #122035;
+}
+
+body.light-theme .sidebar h2,
+body.light-theme .list-title,
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme .task-title,
+body.light-theme .track-name,
+body.light-theme .stats-number-value,
+body.light-theme .stats-category-title,
+body.light-theme .stats-line-label,
+body.light-theme .overview-item-title,
+body.light-theme .calendar-day-number {
+    color: #162032;
+}
+
+body.light-theme .tasks-section-note,
+body.light-theme .music-launch-note,
+body.light-theme .stats-number-label,
+body.light-theme .stats-line-value,
+body.light-theme .overview-item-meta,
+body.light-theme .settings-label,
+body.light-theme .stats-category-total,
+body.light-theme .stats-category-detail-label,
+body.light-theme .task-reminder-status,
+body.light-theme .track-artist,
+body.light-theme .music-player-label {
+    color: #5f708a;
+}
+
+body.light-theme .todo-card,
+body.light-theme .category-group,
+body.light-theme .calendar-day,
+body.light-theme .calendar-day-popup-card,
+body.light-theme .confirm-modal-card,
+body.light-theme .stats-number-card,
+body.light-theme .stats-line-item,
+body.light-theme .stats-category-card,
+body.light-theme .overview-item,
+body.light-theme .overview-empty,
+body.light-theme .music-launcher,
+body.light-theme .settings-panel {
+    border-color: #b9c4d1;
+    box-shadow: 0 12px 26px rgba(43, 57, 79, 0.12);
+}
+
+body.light-theme .todo-card,
+body.light-theme .calendar-day,
+body.light-theme .calendar-day-popup-card,
+body.light-theme .confirm-modal-card,
+body.light-theme .overview-empty {
+    background: linear-gradient(180deg, rgba(241, 245, 249, 0.98), rgba(232, 238, 244, 0.98));
+}
+
+body.light-theme .category-group,
+body.light-theme .overview-item,
+body.light-theme .stats-number-card,
+body.light-theme .stats-line-item,
+body.light-theme .stats-category-card,
+body.light-theme .calendar-task-chip,
+body.light-theme .calendar-day-popup-item,
+body.light-theme .stats-category-detail {
+    background-color: color-mix(in srgb, var(--task-category-accent, #edf1f5) 8%, #edf1f5);
+}
+
+body.light-theme .todo-form input,
+body.light-theme .category-task-input,
+body.light-theme .task-note-input,
+body.light-theme .task-reminder-input,
+body.light-theme .task-reminder-header,
+body.light-theme .task-priority-picker,
+body.light-theme .task-reminder-section,
+body.light-theme .task-reminder-body,
+body.light-theme .calendar-task-chip,
+body.light-theme .stats-category-detail,
+body.light-theme .track-library-item,
+body.light-theme .player-library-toggle,
+body.light-theme .upload-music-button {
+    background-color: #edf1f5;
+    border-color: #cad3dd;
+    color: #162032;
+}
+
+body.light-theme .button-group button,
+body.light-theme .delete-category-button,
+body.light-theme .clear-all-button,
+body.light-theme .confirm-modal-cancel,
+body.light-theme .confirm-modal-confirm {
+    box-shadow: none;
+}
+
+body.light-theme .music-launch-note {
+    text-align: left;
+}
+
+body.light-theme .tasks-hero {
+    background:
+        radial-gradient(circle at top left, rgba(76, 183, 201, 0.11), transparent 38%),
+        radial-gradient(circle at top right, rgba(214, 112, 168, 0.06), transparent 30%),
+        linear-gradient(180deg, rgba(242, 246, 250, 0.98), rgba(233, 239, 245, 0.98));
+    border-color: rgba(76, 183, 201, 0.22);
+}
+
+body.light-theme .tasks-composer-panel {
+    background:
+        radial-gradient(circle at top left, rgba(76, 183, 201, 0.08), transparent 34%),
+        linear-gradient(180deg, rgba(241, 245, 249, 0.98), rgba(232, 238, 243, 0.98));
+    border-color: rgba(76, 183, 201, 0.18);
+}
+
+body.light-theme .tasks-board-panel {
+    background:
+        radial-gradient(circle at top left, rgba(79, 191, 115, 0.08), transparent 32%),
+        linear-gradient(180deg, rgba(242, 246, 242, 0.98), rgba(233, 239, 234, 0.98));
+    border-color: rgba(79, 191, 115, 0.16);
+}
+
+body.light-theme .calendar-hero,
+body.light-theme .stats-hero {
+    background:
+        radial-gradient(circle at top left, rgba(76, 183, 201, 0.1), transparent 38%),
+        radial-gradient(circle at top right, rgba(121, 224, 193, 0.05), transparent 30%),
+        linear-gradient(180deg, rgba(242, 246, 250, 0.98), rgba(233, 239, 245, 0.98));
+    border-color: rgba(76, 183, 201, 0.22);
+}
+
+body.light-theme .upcoming-panel {
+    background:
+        radial-gradient(circle at top left, rgba(216, 184, 79, 0.1), transparent 40%),
+        linear-gradient(180deg, rgba(244, 242, 233, 0.98), rgba(236, 233, 221, 0.98));
+    border-color: rgba(216, 184, 79, 0.24);
+}
+
+body.light-theme .highest-priority-panel {
+    background:
+        radial-gradient(circle at top left, rgba(216, 79, 79, 0.08), transparent 40%),
+        linear-gradient(180deg, rgba(244, 237, 237, 0.98), rgba(236, 229, 229, 0.98));
+    border-color: rgba(216, 79, 79, 0.22);
+}
+
+body.light-theme .completed-panel {
+    background:
+        radial-gradient(circle at top left, rgba(79, 191, 115, 0.08), transparent 40%),
+        linear-gradient(180deg, rgba(239, 245, 240, 0.98), rgba(231, 238, 232, 0.98));
+    border-color: rgba(79, 191, 115, 0.22);
+}
+
+body.light-theme .stats-overview-panel {
+    background:
+        radial-gradient(circle at top left, rgba(76, 183, 201, 0.08), transparent 34%),
+        linear-gradient(180deg, rgba(241, 245, 248, 0.98), rgba(232, 238, 242, 0.98));
+    border-color: rgba(76, 183, 201, 0.2);
+}
+
+body.light-theme .stats-priority-panel {
+    background:
+        radial-gradient(circle at top left, rgba(216, 79, 79, 0.07), transparent 30%),
+        radial-gradient(circle at top right, rgba(216, 184, 79, 0.05), transparent 26%),
+        linear-gradient(180deg, rgba(242, 238, 233, 0.98), rgba(234, 230, 224, 0.98));
+    border-color: rgba(216, 120, 79, 0.2);
+}
+
+body.light-theme .stats-reminder-panel {
+    background:
+        radial-gradient(circle at top left, rgba(124, 96, 214, 0.08), transparent 34%),
+        linear-gradient(180deg, rgba(240, 238, 247, 0.98), rgba(232, 230, 240, 0.98));
+    border-color: rgba(124, 96, 214, 0.2);
+}
+
+body.light-theme .stats-category-panel {
+    background:
+        radial-gradient(circle at top left, rgba(79, 191, 115, 0.07), transparent 32%),
+        linear-gradient(180deg, rgba(240, 245, 240, 0.98), rgba(232, 238, 233, 0.98));
+    border-color: rgba(79, 191, 115, 0.2);
+}
+
+body.light-theme .calendar-grid-head,
+body.light-theme .calendar-more,
+body.light-theme .task-reminder-preview,
+body.light-theme .category-summary-line,
+body.light-theme .track-library-meta {
+    color: #70809a;
+}
+
+body.light-theme .task-reminder-label,
+body.light-theme .task-reminder-header-summary,
+body.light-theme .task-reminder-quick-link,
+body.light-theme .stats-category-detail-value,
+body.light-theme .category-title-text,
+body.light-theme .category-icon,
+body.light-theme .calendar-task-chip,
+body.light-theme .calendar-day-popup-item,
+body.light-theme .stats-category-detail,
+body.light-theme .track-library-title {
+    color: #1a2433;
+}
+
+body.light-theme .task-note-input::placeholder,
+body.light-theme .category-task-input::placeholder,
+body.light-theme .todo-form input::placeholder {
+    color: #7c8da6;
+}
+
+body.light-theme .task-reminder-quick-link:hover {
+    color: #162032;
+}
+
+body.light-theme .calendar-day:hover {
+    border-color: #bcc9d8;
+    background: linear-gradient(180deg, rgba(244, 249, 253, 0.98), rgba(235, 241, 247, 0.98));
+}
+
+body.light-theme .calendar-task-chip-completed {
+    background-color: #e4f4e9;
+    color: #2d8050;
+    border-color: rgba(79, 191, 115, 0.24);
+}
+
+body.light-theme .calendar-day-popup-backdrop,
+body.light-theme .confirm-modal-backdrop {
+    background-color: rgba(34, 47, 66, 0.24);
+}
+
+body.light-theme .clear-all-button:disabled,
+body.light-theme .clear-all-button.clear-all-button-disabled {
+    border-color: #c3ccd8;
+    background: linear-gradient(180deg, #e6ebf2, #dfe5ed) !important;
+    color: #8c98ab !important;
+}
+
+body.light-theme .completed {
+    background: linear-gradient(135deg, rgba(226, 245, 232, 0.98), rgba(217, 236, 223, 0.98));
+    border-color: #88c79e;
+    box-shadow: 0 10px 24px rgba(91, 136, 106, 0.12);
+}
+
+body.light-theme .completed .task-content::before {
+    background-color: rgba(79, 191, 115, 0.12);
+    border-color: rgba(79, 191, 115, 0.24);
+    color: #2d8050;
+}
+
+body.light-theme .completed .task-title,
+body.light-theme .completed .task-note-input,
+body.light-theme .overview-item-completed .overview-item-title,
+body.light-theme .overview-item-completed .overview-item-meta {
+    color: #2d8050;
+}
+
+body.light-theme .stats-number-card,
+body.light-theme .stats-overview-panel .stats-number-card:nth-child(2),
+body.light-theme .stats-overview-panel .stats-number-card:nth-child(3),
+body.light-theme .stats-overview-panel .stats-number-card:nth-child(4),
+body.light-theme .stats-overview-panel .stats-number-card:nth-child(5) {
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 44%),
+        linear-gradient(180deg, rgba(225, 233, 241, 0.98), rgba(214, 223, 232, 0.98));
+}
+
+body.light-theme .stats-overview-panel .stats-number-card:nth-child(2) {
+    background:
+        radial-gradient(circle at top left, rgba(79, 191, 115, 0.1), transparent 44%),
+        linear-gradient(180deg, rgba(220, 232, 224, 0.98), rgba(209, 220, 212, 0.98));
+}
+
+body.light-theme .stats-overview-panel .stats-number-card:nth-child(3) {
+    background:
+        radial-gradient(circle at top left, rgba(216, 184, 79, 0.1), transparent 44%),
+        linear-gradient(180deg, rgba(233, 227, 209, 0.98), rgba(223, 216, 196, 0.98));
+}
+
+body.light-theme .stats-overview-panel .stats-number-card:nth-child(4) {
+    background:
+        radial-gradient(circle at top left, rgba(124, 96, 214, 0.1), transparent 44%),
+        linear-gradient(180deg, rgba(224, 220, 237, 0.98), rgba(213, 209, 229, 0.98));
+}
+
+body.light-theme .stats-overview-panel .stats-number-card:nth-child(5) {
+    background:
+        radial-gradient(circle at top left, rgba(214, 112, 168, 0.1), transparent 44%),
+        linear-gradient(180deg, rgba(234, 220, 228, 0.98), rgba(224, 210, 218, 0.98));
+}
+
+body.light-theme .stats-priority-high {
+    border-color: rgba(216, 79, 79, 0.2);
+    background-color: rgba(236, 226, 226, 0.95);
+}
+
+body.light-theme .stats-priority-medium {
+    border-color: rgba(216, 184, 79, 0.22);
+    background-color: rgba(236, 232, 220, 0.95);
+}
+
+body.light-theme .stats-priority-low {
+    border-color: rgba(79, 191, 115, 0.2);
+    background-color: rgba(224, 234, 227, 0.95);
+}
+
+body.light-theme .stats-line-neutral {
+    border-color: rgba(76, 183, 201, 0.18);
+    background: linear-gradient(180deg, rgba(225, 232, 238, 0.98), rgba(215, 223, 230, 0.98));
+}
+
+body.light-theme .settings-panel,
+body.light-theme .music-launcher {
+    background: linear-gradient(180deg, rgba(228, 234, 240, 0.98), rgba(216, 223, 230, 0.98));
+}
+
+body.light-theme .settings-toggle:hover,
+body.light-theme .settings-toggle.settings-toggle-open,
+body.light-theme .theme-button:hover,
+body.light-theme .links:hover,
+body.light-theme .music-launch-button:hover,
+body.light-theme .music-controller-button:hover,
+body.light-theme .calendar-nav-button:hover,
+body.light-theme .confirm-modal-close:hover,
+body.light-theme .task-reminder-clear:hover {
+    background-color: #c3ceda;
+}
+
+body.light-theme .music-controller-button-main {
+    background: linear-gradient(180deg, #f4f7fb, #dce4ee);
+    border-color: #eef3f8;
+    color: #172130;
+}
+
+body.light-theme .music-controller-button-main:hover {
+    background: linear-gradient(180deg, #f8fbff, #e1e9f3);
+}
+
+body.light-theme .category-group {
+    border-color: color-mix(in srgb, var(--category-accent, #cad2dc) 28%, #c7d0da);
+    background:
+        radial-gradient(
+            circle at top left,
+            color-mix(in srgb, var(--category-accent, #eef2f6) 12%, transparent),
+            transparent 42%
+        ),
+        linear-gradient(180deg, rgba(237, 241, 245, 0.98), rgba(228, 234, 240, 0.98));
+}
+
+body.light-theme .todo-item[data-priority="high"],
+body.light-theme .todo-item[data-priority="medium"],
+body.light-theme .todo-item[data-priority="low"] {
+    background-color: #f1f4f7;
+    border-color: #ccd5de;
+    color: #1a2433;
+}
+
+body.light-theme .category-toggle-button,
+body.light-theme .task-collapse-toggle {
+    background-color: #e7ecf2;
+    border-color: #c6cfda;
+}
+
+body.light-theme .category-toggle-button:hover,
+body.light-theme .task-collapse-toggle:hover {
+    background-color: #dce3eb;
+}
+
+body.light-theme .category-task-submit {
+    background-color: #3c66a8;
+    color: #f3f7ff;
+}
+
+body.light-theme .category-task-submit:hover {
+    background-color: #4773b8;
+}
+
+body.light-theme .delete-category-button {
+    background-color: #f0dede;
+    border-color: #d29b9b;
+    color: #8a3131;
+}
+
+body.light-theme .delete-category-button:hover {
+    background-color: #ebd1d1;
+}
+
+body.light-theme .clear-all-button {
+    background: linear-gradient(180deg, #ebdcdc, #e1cdcd) !important;
+    border-color: #cf9d9d;
+    color: #8a3131 !important;
+}
+
+body.light-theme .clear-all-button:hover {
+    background: linear-gradient(180deg, #e6d2d2, #dcc4c4) !important;
+}
+
+body.light-theme .done-button,
+body.light-theme .collapsed-done-button {
+    background-color: #dff0e5;
+    border-color: #94c5a5;
+    color: #2d8050;
+}
+
+body.light-theme .done-button:hover,
+body.light-theme .collapsed-done-button:hover {
+    background-color: #d2e8da;
+}
+
+body.light-theme .completed .done-button,
+body.light-theme .todo-item.completed .collapsed-done-button {
+    background-color: #dbe4f1;
+    border-color: #a7b9d3;
+    color: #385a8f;
+}
+
+body.light-theme .completed .done-button:hover,
+body.light-theme .todo-item.completed .collapsed-done-button:hover {
+    background-color: #cedaeb;
+}
+
+body.light-theme .delete-button {
+    background-color: #f0dede;
+    border-color: #d29b9b;
+    color: #8a3131;
+}
+
+body.light-theme .delete-button:hover {
+    background-color: #ebd1d1;
+}
+
+body.light-theme .task-priority-button {
+    background-color: #e8edf2;
+}
+
+body.light-theme .task-reminder-section {
+    background-color: #eef2f6;
+    border-color: #cad3dd;
+}
+
+body.light-theme .category-icon {
+    background-color: #e7edf3;
+    border-color: #cad3dd;
+    color: #1a2433;
+}
+
+body.light-theme .category-icon:hover {
+    background-color: #dde5ed;
+}
+
+body.light-theme .category-color-input {
+    background-color: #e7edf3;
+    border-color: color-mix(in srgb, var(--category-accent, #cad3dd) 48%, #cad3dd);
+}
+
+body.light-theme .category-color-input:hover {
+    box-shadow:
+        0 0 0 4px color-mix(in srgb, var(--category-accent, #ffffff) 18%, transparent),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
 .container {
@@ -857,6 +1417,117 @@ body {
     border-left-color: #d84f4f;
 }
 
+.confirm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.confirm-modal[hidden] {
+    display: none !important;
+}
+
+.confirm-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(4px);
+}
+
+.confirm-modal-card {
+    position: relative;
+    width: min(460px, 100%);
+    padding: 22px;
+    border: 1px solid rgba(168, 62, 62, 0.28);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at top left, rgba(168, 62, 62, 0.12), transparent 38%),
+        linear-gradient(180deg, rgba(31, 24, 24, 0.98), rgba(29, 29, 29, 0.98));
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
+}
+
+.confirm-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.confirm-modal-header .list-title {
+    margin: 0;
+}
+
+.confirm-modal-close {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #3b3b3b;
+    border-radius: 10px;
+    background-color: #242424;
+    color: #f1f1f1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.confirm-modal-close:hover {
+    background-color: #303030;
+}
+
+.confirm-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.confirm-modal-cancel,
+.confirm-modal-confirm {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.confirm-modal-cancel:hover,
+.confirm-modal-confirm:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+.confirm-modal-cancel {
+    background-color: #2c2c2c;
+    border-color: #3b3b3b;
+    color: #d9d9d9;
+}
+
+.confirm-modal-cancel:hover {
+    background-color: #373737;
+}
+
+.confirm-modal-confirm {
+    background: linear-gradient(180deg, #6b2727, #542020);
+    border-color: rgba(168, 62, 62, 0.8);
+    color: #ffd7d7;
+}
+
+.confirm-modal-confirm:hover {
+    background: linear-gradient(180deg, #7a2f2f, #5f2424);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
 .calendar-day-popup-item[data-priority="medium"] {
     border-left-color: #d8b84f;
 }
@@ -1025,6 +1696,39 @@ h1 {
     background-color: #383838;
 }
 
+.clear-all-button {
+    padding: 9px 14px;
+    border: 1px solid #a83e3e;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #4a2424, #3d1f1f) !important;
+    color: #ffb0b0 !important;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.clear-all-button:hover {
+    background: linear-gradient(180deg, #5a2b2b, #472323) !important;
+    transform: translateY(-1px);
+}
+
+.clear-all-button:disabled,
+.clear-all-button.clear-all-button-disabled {
+    border-color: #4a4a4a;
+    background: linear-gradient(180deg, #2a2a2a, #232323) !important;
+    color: #8f8f8f !important;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.clear-all-button:disabled:hover,
+.clear-all-button.clear-all-button-disabled:hover {
+    background: linear-gradient(180deg, #2a2a2a, #232323) !important;
+    transform: none;
+}
+
 .inactive-button {
     background-color: #244f97 !important;
     color: #5e79a8 !important;
@@ -1040,6 +1744,13 @@ h1 {
 .embedded-task-list {
     margin-top: 0;
     margin-bottom: 18px;
+}
+
+.task-board-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
 }
 
 .tasks-section-note {
@@ -2086,9 +2797,16 @@ h1 {
     z-index: 2;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 6px;
+    align-items: stretch;
+    gap: 10px;
     z-index: 20;
+    min-width: 260px;
+    padding: 14px;
+    border: 1px solid #343434;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(29, 29, 29, 0.98), rgba(23, 23, 23, 0.98));
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34);
+    backdrop-filter: blur(10px);
 }
 
 .music-launch-button {
@@ -2109,11 +2827,55 @@ h1 {
 
 .music-launch-note {
     margin: 0;
-    max-width: 260px;
     color: #b2bccd;
     font-size: 12px;
-    text-align: right;
+    text-align: left;
     line-height: 1.4;
+}
+
+.music-controller {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 2px 0 0;
+}
+
+.music-controller-button {
+    border: 1px solid #3b3b3b;
+    background-color: #242424;
+    color: #f1f1f1;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.music-controller-button:hover {
+    background-color: #313131;
+    transform: translateY(-1px);
+}
+
+.music-controller-button-side {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: -1px;
+}
+
+.music-controller-button-main {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f2f2f2, #d8d8d8);
+    border-color: rgba(255, 255, 255, 0.8);
+    color: #141414;
+    font-size: 18px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+.music-controller-button-main:hover {
+    background: linear-gradient(180deg, #ffffff, #dfdfdf);
 }
 
 .player-window-body {
@@ -2366,6 +3128,30 @@ h1 {
     max-width: 120px;
 }
 
+@media (max-width: 980px) {
+    .container {
+        padding: 20px;
+        padding-left: 28px;
+    }
+
+    .tasks-page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-hero,
+    .calendar-panel-wide {
+        grid-column: auto;
+    }
+
+    .stats-category-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 700px) {
     .page-layout {
         flex-direction: column;
@@ -2386,6 +3172,16 @@ h1 {
     .sidebar.collapsed .sidebar-toggle {
         top: 12px;
         left: 12px;
+    }
+
+    .container {
+        padding: 16px;
+        padding-top: 18px;
+    }
+
+    .todo-card {
+        padding: 18px;
+        border-radius: 14px;
     }
 
     .todo-layout {
@@ -2412,6 +3208,66 @@ h1 {
         max-width: 100%;
     }
 
+    .category-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .category-title-row,
+    .category-controls {
+        width: 100%;
+    }
+
+    .category-controls {
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .todo-form-actions {
+        flex-direction: column;
+    }
+
+    .todo-form-actions button,
+    .calendar-nav-button {
+        width: 100%;
+    }
+
+    .calendar-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .calendar-nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calendar-day {
+        min-height: 112px;
+    }
+
+    .stats-category-list {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-category-details {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-day-popup {
+        padding: 14px;
+    }
+
+    .calendar-day-popup-card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
     .music-player {
         left: 12px;
         right: 12px;
@@ -2421,6 +3277,7 @@ h1 {
     .music-launcher {
         right: 12px;
         bottom: 12px;
+        display: none;
     }
 
     .music-player-content {
@@ -2449,5 +3306,85 @@ h1 {
 
     .volume-slider {
         width: 90px;
+    }
+}
+
+@media (max-width: 520px) {
+    .sidebar {
+        padding: 16px 14px;
+    }
+
+    .sidebar-header {
+        align-items: center;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 14px;
+        font-size: 20px;
+    }
+
+    .links {
+        font-size: 14px;
+        padding: 9px 10px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .todo-card {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .list-title {
+        margin-top: 14px;
+    }
+
+    .todo-form input,
+    .todo-form select,
+    .todo-form button {
+        font-size: 15px;
+    }
+
+    .category-group {
+        padding: 12px;
+    }
+
+    .category-title {
+        font-size: 16px;
+    }
+
+    .category-color-input {
+        width: 38px;
+        height: 38px;
+    }
+
+    .delete-category-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .music-launcher {
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+        align-items: stretch;
+        min-width: 0;
+    }
+
+    .music-launch-button {
+        width: 100%;
+    }
+
+    .music-launch-note {
+        text-align: center;
     }
 }

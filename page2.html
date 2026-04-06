@@ -20,8 +20,17 @@
                 <a class="links" href="index.html">Tasks</a>
                 <a class="links active" href="page2.html">Deadline/Calendar</a>
                 <a class="links" href="page3.html">Stats</a>
-                <a class="links" href="#">Link 4</a>
             </nav>
+            <div class="sidebar-footer">
+                <button type="button" id="settings-toggle" class="settings-toggle">Settings</button>
+                <div id="settings-panel" class="settings-panel" hidden>
+                    <p class="settings-label">Theme</p>
+                    <div class="settings-theme-buttons">
+                        <button type="button" class="theme-button active-theme-button" data-theme-value="dark">Dark Mode</button>
+                        <button type="button" class="theme-button" data-theme-value="light">Light Mode</button>
+                    </div>
+                </div>
+            </div>
         </aside>
 
         <main class="container">

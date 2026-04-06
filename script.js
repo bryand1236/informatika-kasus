@@ -3,10 +3,17 @@ const categoryInput = document.getElementById("category-input");
 const todoList = document.getElementById("todo-list");
 const closeAddCategoryButton = document.getElementById("close-add-category");
 const addCategoryButton = document.getElementById("add-category-button");
+const clearAllButton = document.getElementById("clear-all-button");
+const confirmModal = document.getElementById("confirm-modal");
+const confirmModalMessage = document.getElementById("confirm-modal-message");
+const confirmModalClose = document.getElementById("confirm-modal-close");
+const confirmCancelButton = document.getElementById("confirm-cancel-button");
+const confirmActionButton = document.getElementById("confirm-action-button");
 const storageKey = "taskin-app-state";
 let reminderIdCounter = 0;
 const activeReminders = new Map();
 let isRestoringState = false;
+let pendingConfirmAction = null;
 
 const categoryIconOptions = [
     { value: "\u2022", label: "General" },
@@ -21,6 +28,26 @@ const categoryIconOptions = [
 
 closeAddCategoryButton.addEventListener("click", function () {
     closeAddCategoryComposer();
+});
+
+confirmModalClose.addEventListener("click", hideConfirmModal);
+confirmCancelButton.addEventListener("click", hideConfirmModal);
+confirmActionButton.addEventListener("click", function () {
+    if (typeof pendingConfirmAction === "function") {
+        pendingConfirmAction();
+    }
+
+    hideConfirmModal();
+});
+
+confirmModal.addEventListener("click", function (event) {
+    if (event.target.hasAttribute("data-close-confirm")) {
+        hideConfirmModal();
+    }
+});
+
+clearAllButton.addEventListener("click", function () {
+    clearAllTasksAndCategories();
 });
 
 categoryInput.addEventListener("input", updateCategoryFormState);
@@ -229,15 +256,20 @@ function addTask(taskText, categorySection, taskOptions) {
     deleteButton.className = "delete-button";
     deleteButton.type = "button";
     deleteButton.addEventListener("click", function () {
-        clearTaskReminder(
-            listItem,
-            reminderStatus,
-            reminderSection,
-            reminderHeaderSummary
+        showConfirmModal(
+            'Delete "' + taskText + '"?',
+            function () {
+                clearTaskReminder(
+                    listItem,
+                    reminderStatus,
+                    reminderSection,
+                    reminderHeaderSummary
+                );
+                listItem.remove();
+                updateCategorySummary(categorySection);
+                saveAppState();
+            }
         );
-        listItem.remove();
-        updateCategorySummary(categorySection);
-        saveAppState();
     });
 
     setReminderButton.addEventListener("click", function () {
@@ -396,8 +428,22 @@ function getCategorySection(categoryText, categoryOptions) {
     deleteCategoryButton.type = "button";
     deleteCategoryButton.textContent = "Delete Category";
     deleteCategoryButton.addEventListener("click", function () {
-        categoryGroup.remove();
-        saveAppState();
+        showConfirmModal(
+            'Delete the "' + categoryText + '" category and all its tasks?',
+            function () {
+                Array.from(categoryGroup.querySelectorAll(".todo-item")).forEach(function (taskElement) {
+                    clearTaskReminder(
+                        taskElement,
+                        taskElement.querySelector(".task-reminder-status"),
+                        taskElement.querySelector(".task-reminder-section"),
+                        taskElement.querySelector(".task-reminder-header-summary")
+                    );
+                });
+
+                categoryGroup.remove();
+                saveAppState();
+            }
+        );
     });
 
     const categoryTasks = document.createElement("ul");
@@ -535,6 +581,31 @@ function closeAddCategoryComposer() {
     updateCategoryFormState();
 }
 
+function clearAllTasksAndCategories() {
+    if (clearAllButton.disabled) {
+        return;
+    }
+
+    showConfirmModal(
+        "Clear all categories and tasks? This cannot be undone.",
+        function () {
+            const allTasks = Array.from(todoList.querySelectorAll(".todo-item"));
+
+            allTasks.forEach(function (taskElement) {
+                clearTaskReminder(
+                    taskElement,
+                    taskElement.querySelector(".task-reminder-status"),
+                    taskElement.querySelector(".task-reminder-section"),
+                    taskElement.querySelector(".task-reminder-header-summary")
+                );
+            });
+
+            todoList.innerHTML = "";
+            saveAppState();
+        }
+    );
+}
+
 function updateCategoryFormState() {
     const isEmpty = categoryInput.value.trim() === "";
 
@@ -542,8 +613,36 @@ function updateCategoryFormState() {
     closeAddCategoryButton.classList.toggle("inactive-button", isEmpty);
 }
 
+function updateClearAllButtonState() {
+    const hasCategories = todoList.querySelector(".category-group") !== null;
+
+    clearAllButton.disabled = !hasCategories;
+    clearAllButton.classList.toggle("clear-all-button-disabled", !hasCategories);
+}
+
 updateCategoryFormState();
 restoreAppState();
+updateClearAllButtonState();
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !confirmModal.hidden) {
+        hideConfirmModal();
+    }
+});
+
+function showConfirmModal(message, onConfirm) {
+    confirmModalMessage.textContent = message;
+    pendingConfirmAction = onConfirm;
+    confirmModal.hidden = false;
+    document.body.classList.add("modal-open");
+    confirmActionButton.focus();
+}
+
+function hideConfirmModal() {
+    confirmModal.hidden = true;
+    pendingConfirmAction = null;
+    document.body.classList.remove("modal-open");
+}
 
 function getDefaultReminderValues() {
     return getReminderValuesFromOffset(1440);
@@ -765,6 +864,7 @@ function saveAppState() {
     };
 
     localStorage.setItem(storageKey, JSON.stringify(appState));
+    updateClearAllButtonState();
 }
 
 function restoreAppState() {
@@ -812,4 +912,5 @@ function restoreAppState() {
 
     isRestoringState = false;
     saveAppState();
+    updateClearAllButtonState();
 }
